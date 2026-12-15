@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Go well, Danielle</title>
+<meta name="claude:search" content="A one-page farewell message wall for a colleague who is leaving. Colleagues add a message and an optional photo, which appear as cards beneath a rugby-field hero with a green and gold jersey. Like a group leaving card or Kudoboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pitch:#0E4D2E; --pitch-deep:#0A3A22; --gold:#F2B71F;
+  --chalk:#F3F7F1; --ink:#13261B; --muted:#4A5E51; --line:#C9D6CC;
+  --navy:#0f1f2c; --red:#cd1a1b;            /* Wits PHR brand */
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --body:"Montserrat",Calibri,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--chalk);color:var(--ink);font:16px/1.7 var(--body);overflow-x:clip}
+a{color:var(--pitch)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.check{background:#FFF27A}   /* facts to confirm before going live; delete the class once checked */
+
+/* Hero */
+.hero{position:relative;background:var(--pitch);color:var(--chalk);overflow:hidden}
+.hero svg.pitch{position:absolute;inset:0;width:100%;height:100%}
+.hero-inner{position:relative;max-width:1120px;margin:0 auto;padding:64px 24px 76px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.kicker{font-weight:600;font-size:15px;color:var(--gold);margin:0 0 14px}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(64px,10vw,132px);line-height:.88;margin:0;color:var(--chalk)}
+.hero h1 span{display:block;color:var(--gold)}
+.hero .lede{max-width:36ch;font-size:18px;margin:26px 0 0;color:#DDE8E0}
+.cta{display:inline-block;margin-top:28px;font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.02em;background:var(--gold);color:var(--pitch-deep);text-decoration:none;padding:12px 20px;border-radius:3px}
+.cta:hover{background:#FFC63A}
+.kit{position:relative;justify-self:center;width:100%;max-width:400px}
+.portrait{position:absolute;left:-6%;bottom:-4%;width:42%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 30%;border:6px solid var(--gold);background:var(--pitch-deep);box-shadow:0 12px 24px rgba(0,0,0,.35);animation:lift .9s cubic-bezier(.2,.8,.2,1) both .45s}
+.hero .jersey{width:100%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));animation:lift .9s cubic-bezier(.2,.8,.2,1) both .15s}
+@keyframes lift{from{transform:translateY(24px) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+
+/* Her time with us */
+.about{max-width:1120px;margin:0 auto;padding:64px 24px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.about h2,.board h2{font-family:var(--display);font-weight:900;font-size:42px;line-height:1;margin:0 0 18px;color:var(--pitch)}
+.about p{margin:0 0 1em;max-width:62ch}
+.facts{list-style:none;margin:0;padding:0;border-top:2px solid var(--pitch)}
+.facts li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px}
+.facts b{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.2;color:var(--pitch)}
+
+/* Board */
+.board{max-width:1120px;margin:0 auto;padding:40px 24px 96px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:48px;align-items:start}
+form{position:sticky;top:24px;background:#fff;border:2px solid var(--pitch);border-radius:4px;padding:24px}
+form h2{font-size:36px}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--chalk);border:1px solid var(--line);border-radius:3px;padding:10px 12px;margin:0 0 18px}
+textarea{min-height:150px;resize:vertical}
+.drop{position:relative;display:block;border:2px dashed var(--pitch);border-radius:4px;background:#EEF5EF;padding:18px 16px;margin:0 0 20px;text-align:center;cursor:pointer}
+.drop.over{background:#FFF7D6;border-color:var(--gold)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop svg{display:block;margin:0 auto 6px}
+.drop strong{display:block;font-size:16px;color:var(--pitch)}
+.drop span{display:block;font-size:14px;color:var(--muted);line-height:1.45;margin-top:4px}
+.drop:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.chosen{display:none;margin:-8px 0 20px;align-items:center;gap:12px}
+.chosen img{width:72px;height:72px;object-fit:cover;border-radius:3px}
+.chosen button{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--red);text-decoration:underline}
+.hp{position:absolute;left:-9999px}
+.send{font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.02em;background:var(--gold);color:var(--pitch-deep);border:0;border-radius:3px;padding:12px 18px;width:100%;cursor:pointer}
+.send:hover{background:#FFC63A}
+.send[disabled]{opacity:.6;cursor:progress}
+.status{min-height:1.4em;font-size:15px;margin:12px 0 0}
+.status.err{color:#9B1C1C}
+.note{font-size:14px;color:var(--muted);margin:-6px 0 18px}
+
+.wall-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.count{font-weight:600;color:var(--muted)}
+.wall{columns:2 280px;column-gap:24px}
+.msg{break-inside:avoid;margin:0 0 24px;background:#fff;border-left:6px solid var(--pitch);padding:20px 22px 18px}
+.msg:nth-child(3n+2){border-left-color:var(--gold)}
+.msg.photo{border-left:0;padding:12px 12px 18px;box-shadow:0 1px 0 var(--line)}
+.msg.photo p,.msg.photo .who{padding:0 8px}
+.msg img{display:block;width:100%;height:auto;margin:0 0 14px}
+.msg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg .who{margin-top:14px;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.1;color:var(--pitch)}
+.msg.new{animation:pop .6s ease-out}
+@keyframes pop{from{background:#FFF7D6}to{background:#fff}}
+.empty{color:var(--muted);font-style:italic}
+
+/* Wits PHR sign-off */
+footer{background:var(--navy);color:#D6DEE5;border-top:6px solid var(--red)}
+.foot{max-width:1120px;margin:0 auto;padding:36px 24px;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.plate{background:#fff;padding:10px 14px;border-radius:3px;line-height:0}
+.plate img{height:56px;width:auto}
+.foot p{margin:0;font-size:15px;max-width:52ch}
+.foot strong{color:#fff;font-weight:700}
+.foot a{color:#fff}
+
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr;padding:44px 20px 56px}
+  .kit{max-width:280px;order:-1}
+  .about,.board{grid-template-columns:1fr;gap:32px}
+  form{position:static}
+}
+@media print{
+  .hero svg.pitch,.cta,form,.note,.count{display:none}
+  .hero{background:#fff;color:var(--ink)} .hero h1{color:var(--pitch)} .hero .lede{color:var(--ink)}
+  .board{grid-template-columns:1fr} .check{background:none}
+  footer{background:#fff;color:var(--ink);border-top:2px solid var(--red)} .foot strong,.foot a{color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="pitch" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="3">
+      <line x1="120" y1="0" x2="120" y2="600"/>
+      <line x1="330" y1="0" x2="330" y2="600" stroke-dasharray="18 14"/>
+      <line x1="600" y1="0" x2="600" y2="600"/>
+      <line x1="870" y1="0" x2="870" y2="600" stroke-dasharray="18 14"/>
+      <line x1="1080" y1="0" x2="1080" y2="600"/>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <div>
+      <p class="kicker">From all of us at Wits Planetary Health Research</p>
+      <h1>Go well, <span>Danielle</span></h1>
+      <p class="lede">You're off to your next big thing, and the team is scattered from Joburg to Abidjan. So we've put our messages and photos in one place for you.</p>
+      <a class="cta" href="#add">Add your message</a>
+    </div>
+    <div class="kit">
+    <svg class="jersey" viewBox="0 0 400 440" role="img" aria-label="A green and gold rugby jersey with TRAVILL and PhD on the back">
+      <path d="M128 18 L200 34 L272 18 L360 62 L396 168 L330 194 L318 150 L318 420 Q200 438 82 420 L82 150 L70 194 L4 168 L40 62 Z" fill="#0E4D2E" stroke="#0A3A22" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M128 18 L200 34 L272 18 L262 44 Q200 60 138 44 Z" fill="#F2B71F"/>
+      <path d="M396 168 L330 194 L326 178 L390 152 Z M4 168 L70 194 L74 178 L10 152 Z" fill="#F2B71F"/>
+      <text x="200" y="128" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-weight="900" font-size="54" letter-spacing="4" fill="#F2B71F">TRAVILL</text>
+      <text x="200" y="300" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-weight="900" font-size="168" fill="#F2B71F">PhD</text>
+    </svg>
+    <img class="portrait" src="https://www.wits.ac.za/media/wits-university/faculties-and-schools/health-sciences/research-entities/idori/images/danielle-travill.jpg" alt="Danielle Travill" width="400" height="400" onerror="this.remove()">
+    </div>
+  </div>
+</header>
+
+<section class="about" aria-labelledby="about-h">
+  <div>
+    <h2 id="about-h">Thank you, Dr T</h2>
+    <p>Danielle, you came to us as a clinician and threw yourself into climate and health, a field where you have to speak the language of doctors, epidemiologists, lawyers and climate scientists all at once. You made that look easy.</p>
+    <p>You're leaving us <span class="check">at the end of December</span> to start your PhD <span class="check">with the Desmond Tutu Foundation</span>. We're proud of you, we'll miss you, and we know you'll be shouting louder than anyone at the next Bok game.</p>
+  </div>
+  <ul class="facts" aria-label="Danielle at Wits PHR">
+    <li><b>At Wits PHR</b><span>Research clinician in the climate and health team</span></li>
+    <li><b>On stage</b><span>Spoke for the team at ENBEL 2025 on climate and health attribution and the Global Heat Attribution Project</span></li>
+    <li><b>In Abidjan</b><span class="check">Looked after HE²AT Center support for our PhD students at UPGC</span></li>
+    <li><b>Next up</b><span class="check">Her PhD, with the Desmond Tutu Foundation</span></li>
+  </ul>
+</section>
+
+<main class="board">
+  <form id="add" novalidate>
+    <h2>Add your message</h2>
+    <p class="note" id="mode-note"></p>
+    <label for="name">Your name</label>
+    <input type="text" id="name" name="name" maxlength="60" autocomplete="name" required>
+    <label for="message">Your message to Danielle</label>
+    <textarea id="message" name="message" maxlength="1500" required placeholder="A memory, a thank you, or some advice for the PhD years"></textarea>
+    <label class="drop" id="drop" for="photo">
+      <svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><rect x="1.5" y="5.5" width="31" height="21" rx="2" fill="none" stroke="#0E4D2E" stroke-width="2.5"/><path d="M11 5.5l2.5-4h7l2.5 4" fill="none" stroke="#0E4D2E" stroke-width="2.5" stroke-linejoin="round"/><circle cx="17" cy="16" r="5.5" fill="none" stroke="#0E4D2E" stroke-width="2.5"/></svg>
+      <strong>Add a photo too</strong>
+      <span>You and Danielle, a team day, a Bok match. Tap to choose one, or drop it here.</span>
+      <input type="file" id="photo" accept="image/*">
+    </label>
+    <div class="chosen" id="chosen"><img id="photo-preview" alt="Your chosen photo"><button type="button" id="remove-photo">Remove photo</button></div>
+    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+    <button type="submit" class="send" id="send">Post message</button>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <section aria-labelledby="wall-h">
+    <div class="wall-head"><h2 id="wall-h">Messages</h2><span class="count" id="count"></span></div>
+    <div class="wall" id="wall"><p class="empty">Loading messages…</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div class="plate" id="plate"><img src="wphr-logo.png" alt="Wits Planetary Health Research" onerror="this.closest('.plate').remove()"></div>
+    <p><strong>Wits Planetary Health Research</strong>, a division of Wits Health Consortium. Made by the team for Danielle, December 2026. <a href="https://witsphr.org">witsphr.org</a></p>
+  </div>
+</footer>
+
+<script>
+/* Paste the Google Apps Script web app URL here once it's deployed. Left empty, the page runs as a preview and keeps posts in this browser only. */
+const SCRIPT_URL = "";
+
+const wall = document.getElementById("wall");
+const form = document.getElementById("add");
+const statusEl = document.getElementById("status");
+const sendBtn = document.getElementById("send");
+const photoInput = document.getElementById("photo");
+const photoPreview = document.getElementById("photo-preview");
+const chosen = document.getElementById("chosen");
+const drop = document.getElementById("drop");
+const PREVIEW = !SCRIPT_URL;
+let photoData = "";
+
+document.getElementById("mode-note").textContent = PREVIEW
+  ? "Preview: posts stay in your own browser until the site goes live."
+  : "Everyone with the link can see what you post here.";
+
+function safePhoto(url){
+  return typeof url === "string" && (/^https:\/\/(lh3\.googleusercontent\.com|drive\.google\.com)\//.test(url) || url.startsWith("data:image/"));
+}
+
+function card(entry, isNew){
+  const el = document.createElement("article");
+  el.className = "msg" + (entry.photo ? " photo" : "") + (isNew ? " new" : "");
+  if (entry.photo && safePhoto(entry.photo)) {
+    const img = document.createElement("img");
+    img.src = entry.photo; img.alt = "Photo from " + entry.name; img.loading = "lazy";
+    el.appendChild(img);
+  }
+  const p = document.createElement("p"); p.textContent = entry.message; el.appendChild(p);
+  const who = document.createElement("div"); who.className = "who"; who.textContent = entry.name; el.appendChild(who);
+  return el;
+}
+
+function setCount(n){ document.getElementById("count").textContent = n ? n + (n === 1 ? " message" : " messages") : ""; }
+
+function render(entries){
+  wall.replaceChildren(); setCount(PREVIEW && entries === SAMPLES ? 0 : entries.length);
+  if (!entries.length) {
+    const p = document.createElement("p"); p.className = "empty";
+    p.textContent = "No messages yet. Be the first to write one.";
+    wall.appendChild(p); return;
+  }
+  entries.forEach(e => wall.appendChild(card(e)));
+}
+
+const SAMPLES = [
+  {name:"A colleague", message:"Sample message so you can see the layout. This disappears once the site is live.", photo:""},
+  {name:"Another colleague", message:"Good luck with the PhD, and enjoy every Bok win from your new desk!", photo:""}
+];
+
+async function load(){
+  try {
+    if (PREVIEW) {
+      const local = JSON.parse(localStorage.getItem("danielle-preview") || "[]");
+      render(local.length ? local : SAMPLES); return;
+    }
+    const res = await fetch(SCRIPT_URL, {cache:"no-store"});
+    const data = await res.json();
+    if (!data.ok) throw new Error();
+    render(data.entries.reverse());
+  } catch {
+    wall.replaceChildren();
+    const p = document.createElement("p"); p.className = "empty";
+    p.textContent = "Messages couldn't load. Refresh the page to try again.";
+    wall.appendChild(p);
+  }
+}
+
+/* Shrink photos to at most 1400px on the long side so they upload quickly */
+async function usePhoto(f){
+  photoData = ""; chosen.style.display = "none";
+  if (!f) return;
+  if (!f.type.startsWith("image/")) { setStatus("Choose an image file for the photo.", true); return; }
+  try {
+    const bmp = await createImageBitmap(f);
+    const scale = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    photoData = c.toDataURL("image/jpeg", 0.85);
+    photoPreview.src = photoData; chosen.style.display = "flex";
+    setStatus("");
+  } catch { setStatus("That photo couldn't be read. Try a JPEG or PNG.", true); }
+}
+photoInput.addEventListener("change", () => usePhoto(photoInput.files[0]));
+["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => usePhoto(e.dataTransfer.files[0]));
+document.getElementById("remove-photo").addEventListener("click", () => { photoInput.value = ""; usePhoto(null); });
+
+function setStatus(text, isErr){ statusEl.textContent = text; statusEl.className = "status" + (isErr ? " err" : ""); }
+
+form.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const name = form.name.value.trim(), message = form.message.value.trim();
+  if (!name || !message) { setStatus("Add your name and a message to post.", true); return; }
+  const entry = {name, message, photo: photoData, website: document.getElementById("website").value};
+  sendBtn.disabled = true; setStatus("Posting…");
+  try {
+    if (PREVIEW) {
+      const local = JSON.parse(localStorage.getItem("danielle-preview") || "[]");
+      local.unshift({name, message, photo: photoData});
+      localStorage.setItem("danielle-preview", JSON.stringify(local));
+    } else {
+      const res = await fetch(SCRIPT_URL, {method:"POST", body: JSON.stringify(entry)});
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "");
+    }
+    if (PREVIEW) { await load(); if (wall.firstElementChild) wall.firstElementChild.classList.add("new"); }
+    else { if (wall.querySelector(".empty")) wall.replaceChildren(); wall.prepend(card({name, message, photo: photoData}, true)); }
+    form.reset(); photoData = ""; chosen.style.display = "none";
+    if (!PREVIEW) { const n = wall.querySelectorAll(".msg").length; setCount(n); }
+    setStatus("Posted. Thank you!");
+  } catch (e) {
+    setStatus((e && e.message) || "Your message didn't post. Check your connection and press Post message again.", true);
+  } finally { sendBtn.disabled = false; }
+});
+
+load();
+</script>
+</body>
+</html>
