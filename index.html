@@ -36,7 +36,8 @@ a{color:var(--pitch)}
 .cta{display:inline-block;margin-top:28px;font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.02em;background:var(--gold);color:var(--pitch-deep);text-decoration:none;padding:12px 20px;border-radius:3px}
 .cta:hover{background:#FFC63A}
 .kit{position:relative;justify-self:center;width:100%;max-width:400px}
-.portrait{position:absolute;left:-6%;bottom:-4%;width:42%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 30%;border:6px solid var(--gold);background:var(--pitch-deep);box-shadow:0 12px 24px rgba(0,0,0,.35);animation:lift .9s cubic-bezier(.2,.8,.2,1) both .45s}
+.portrait{position:absolute;left:-10%;bottom:-8%;width:58%;height:auto;aspect-ratio:auto;background:#fff;padding:8px 8px 30px;border-radius:2px;transform:rotate(-5deg);box-shadow:0 14px 28px rgba(0,0,0,.4);animation:drop .9s cubic-bezier(.2,.8,.2,1) both .45s}
+@keyframes drop{from{transform:translateY(24px) rotate(-12deg);opacity:0}to{transform:rotate(-5deg);opacity:1}}
 .hero .jersey{width:100%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));animation:lift .9s cubic-bezier(.2,.8,.2,1) both .15s}
 @keyframes lift{from{transform:translateY(24px) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
 
@@ -137,7 +138,7 @@ footer{background:var(--navy);color:#D6DEE5;border-top:6px solid var(--red)}
       <text x="200" y="128" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-weight="900" font-size="54" letter-spacing="4" fill="#F2B71F">TRAVILL</text>
       <text x="200" y="300" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-weight="900" font-size="168" fill="#F2B71F">PhD</text>
     </svg>
-    <img class="portrait" src="https://www.wits.ac.za/media/wits-university/faculties-and-schools/health-sciences/research-entities/idori/images/danielle-travill.jpg" alt="Danielle Travill" width="400" height="400" onerror="this.remove()">
+    <img class="portrait" src="danielle.jpg" alt="Danielle smiling outdoors with two young boys" width="894" height="900">
     </div>
   </div>
 </header>
@@ -191,7 +192,7 @@ footer{background:var(--navy);color:#D6DEE5;border-top:6px solid var(--red)}
 
 <script>
 /* Paste the Google Apps Script web app URL here once it's deployed. Left empty, the page runs as a preview and keeps posts in this browser only. */
-const SCRIPT_URL = "";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSfgFve6xPUHZ-DZVhWPnFCORCCmHm-navA9BumArtTk33RTQocYtaSYtOhm6NfKAcGA/exec";
 
 const wall = document.getElementById("wall");
 const form = document.getElementById("add");
